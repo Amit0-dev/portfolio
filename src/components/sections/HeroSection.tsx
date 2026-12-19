@@ -14,6 +14,7 @@ export function HeroSection({ content }: HeroSectionProps) {
     <section aria-label="Introduction">
       <Avatar
         src={content.avatarSrc}
+        darkSrc={content.avatarDarkSrc}
         alt={content.avatarAlt}
         size={120}
         preload

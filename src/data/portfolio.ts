@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   brand: "ap",
   brandHref: "/",
   navLinks: [
-    { label: "Projects", href: "#projects" }
+
   ],
 };
 
@@ -17,6 +17,7 @@ export const heroContent: HeroContent = {
   name: "Amit Pal",
   bio: "Engineer and builder. I make things for the web and keep learning as I go.",
   avatarSrc: "/profile.png",
+  avatarDarkSrc: "/profile-dark.png",
   avatarAlt: "Amit Pal",
   socials: [
     {

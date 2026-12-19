@@ -16,6 +16,7 @@ export interface HeroContent {
   name: string;
   bio: string;
   avatarSrc: string;
+  avatarDarkSrc?: string;
   avatarAlt: string;
   socials: SocialLink[];
 }
