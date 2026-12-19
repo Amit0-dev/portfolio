@@ -26,6 +26,9 @@ export interface NowItem {
   title: string;
   description: string;
   href?: string;
+  status?: string;
+  updatedAt?: string;
+  details?: string[];
 }
 
 export interface ProjectItem {

@@ -4,16 +4,19 @@ import type { NowItem } from "@/src/types/portfolio";
 
 interface NowCardProps {
   item: NowItem;
+  href?: string;
 }
 
 /**
  * Dedicated card for an item in the "Things I'm currently working on" section.
  */
-export function NowCard({ item }: NowCardProps) {
+export function NowCard({ item, href }: NowCardProps) {
+  const targetHref = href ?? item.href;
+
   const titleContent = (
     <h3 className="inline-flex items-center gap-1 text-sm font-semibold text-headline">
       <span>{item.title}</span>
-      {item.href && (
+      {targetHref && (
         <ArrowUpRightIcon className="size-3.5 text-muted group-hover:text-headline" />
       )}
     </h3>
@@ -21,9 +24,9 @@ export function NowCard({ item }: NowCardProps) {
 
   return (
     <article className="space-y-1">
-      {item.href ? (
+      {targetHref ? (
         <SmartLink
-          href={item.href}
+          href={targetHref}
           className="group inline-flex items-center transition-opacity hover:opacity-80"
         >
           {titleContent}
