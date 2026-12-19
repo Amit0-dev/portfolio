@@ -105,19 +105,48 @@ export const projectsSectionContent: ProjectsSectionContent = {
   title: "Projects",
   items: [
     {
-      id: "project-one",
+      id: "p1-vybe",
       title: "vybe",
-      description: "It is a music ranking platform",
-      tags: ["nextJS", "express", "ws"],
-      href: "https://github.com",
+      description:
+        "Real-time collaborative music ranking platform where users queue tracks and vote them up or down live over WebSockets.",
+      tags: ["nextJS", "express", "ws", "typescript", "redis"],
+      githubUrl: "https://github.com/Amit0-dev/vybe-v2",
+      liveUrl: undefined,
+      isHosted: false,
+      status: "Paused",
     },
     {
-      id: "project-two",
+      id: "p2-http-ts",
+      title: "http-ts",
+      description:
+        "Minimal HTTP/1.1 server and parser built from raw TCP sockets in TypeScript to explore request framing and keep-alive.",
+      tags: ["typescript", "node", "net", "tcp"],
+      githubUrl: "https://github.com/Amit0-dev",
+      liveUrl: undefined,
+      isHosted: false,
+      status: "Ongoing",
+    },
+    {
+      id: "p3-devpulse",
       title: "devpulse",
       description:
-        "A lightweight status tracker and webhook monitor for personal side projects.",
-      tags: ["TypeScript", "Node.js", "PostgreSQL"],
+        "Lightweight uptime monitor and webhook inspector that tracks endpoint latency and sends instant alerts for side projects.",
+      tags: ["nextJS", "typescript", "postgresql", "tailwind"],
+      githubUrl: "https://github.com/Amit0-dev",
       liveUrl: "https://example.com",
+      isHosted: true,
+      status: "Completed",
     },
+    {
+      id: "p4-snippetbox",
+      title: "snippetbox",
+      description:
+        "Fast keyboard-first code snippet manager with syntax highlighting, tag filtering, and shareable read-only links.",
+      tags: ["react", "express", "redis", "typescript"],
+      githubUrl: "https://github.com/Amit0-dev",
+      liveUrl: "https://example.com",
+      isHosted: true,
+      status: "Completed",
+    }
   ],
 };

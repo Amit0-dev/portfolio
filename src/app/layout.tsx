@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Footer } from "@/src/components/layout/Footer";
 import { Navbar } from "@/src/components/layout/Navbar";
-import { siteConfig } from "@/src/data/portfolio";
+import { heroContent, siteConfig } from "@/src/data/portfolio";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           links={siteConfig.navLinks}
         />
         <main className="flex-1">{children}</main>
+        <Footer authorName={heroContent.name} socials={heroContent.socials} />
       </body>
     </html>
   );

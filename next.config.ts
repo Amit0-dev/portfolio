@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
+
+  allowedDevOrigins: [
+    "time-underlying-ton-applying.trycloudflare.com",
+  ],
 };
 
 export default nextConfig;

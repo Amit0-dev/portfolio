@@ -1,16 +1,19 @@
 import { ArrowUpRightIcon } from "@/src/components/ui/ArrowUpRightIcon";
+import { ProjectLinks } from "@/src/components/ui/ProjectLinks";
+import { ProjectStatusBadge } from "@/src/components/ui/ProjectStatusBadge";
 import { SmartLink } from "@/src/components/ui/SmartLink";
 import type { ProjectItem } from "@/src/types/portfolio";
 
 interface ProjectCardProps {
   project: ProjectItem;
+  href?: string;
 }
 
 /**
  * Dedicated standalone card for rendering a project in the Projects section.
  */
-export function ProjectCard({ project }: ProjectCardProps) {
-  const targetHref = project.href ?? project.liveUrl ?? project.repoUrl;
+export function ProjectCard({ project, href }: ProjectCardProps) {
+  const targetHref = href ?? project.href;
 
   const titleContent = (
     <h3 className="inline-flex items-center gap-1 text-sm font-semibold text-headline">
@@ -22,17 +25,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
   );
 
   return (
-    <article className="space-y-1">
-      {targetHref ? (
-        <SmartLink
-          href={targetHref}
-          className="group inline-flex items-center transition-opacity hover:opacity-80"
-        >
-          {titleContent}
-        </SmartLink>
-      ) : (
-        titleContent
-      )}
+    <article className="space-y-2">
+      <div className="flex flex-wrap items-center gap-2.5">
+        {targetHref ? (
+          <SmartLink
+            href={targetHref}
+            className="group inline-flex items-center transition-opacity hover:opacity-80"
+          >
+            {titleContent}
+          </SmartLink>
+        ) : (
+          titleContent
+        )}
+
+        {project.status && <ProjectStatusBadge status={project.status} />}
+      </div>
 
       <p className="text-sm leading-relaxed text-muted">
         {project.description}
@@ -43,6 +50,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.tags.join(" \u00b7 ")}
         </p>
       )}
+
+      <ProjectLinks
+        title={project.title}
+        githubUrl={project.githubUrl}
+        liveUrl={project.liveUrl}
+        isHosted={project.isHosted}
+        className="pt-1"
+      />
     </article>
   );
 }

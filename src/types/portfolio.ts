@@ -31,14 +31,18 @@ export interface NowItem {
   details?: string[];
 }
 
+export type ProjectStatus = "Completed" | "Paused" | "Ongoing";
+
 export interface ProjectItem {
   id: string;
   title: string;
   description: string;
   tags?: string[];
   href?: string;
-  repoUrl?: string;
+  githubUrl?: string;
   liveUrl?: string;
+  isHosted?: boolean;
+  status?: ProjectStatus;
 }
 
 export interface NowSectionContent {
