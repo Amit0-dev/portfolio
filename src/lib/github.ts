@@ -26,7 +26,7 @@ export async function getMetadata(
   type: MetadataType
 ): Promise<NowMetadata[] | ProjectMetadata[] | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("max");
   cacheTag(`${type}-metadata`);
 
   if (!OWNER || !REPO || !BRANCH) {
@@ -72,7 +72,7 @@ export async function getContent({
   type: MetadataType;
 }): Promise<Now | Project | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("max");
   cacheTag(type, `${type}-${slug}`);
 
   if (!OWNER || !REPO || !BRANCH || !/^[a-z0-9-]+$/.test(slug)) {
