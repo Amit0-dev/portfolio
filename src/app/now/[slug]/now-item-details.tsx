@@ -1,7 +1,5 @@
-import { evaluate } from "@mdx-js/mdx";
 import { notFound } from "next/navigation";
-import * as runtime from "react/jsx-runtime";
-import { mdxComponents } from "@/src/components/mdx/mdx-components";
+import { MdxContent } from "@/src/components/mdx/MdxContent";
 import { NowStatusBadge } from "@/src/components/ui/NowStatusBadge";
 import { getContent } from "@/src/lib/github";
 
@@ -17,15 +15,6 @@ export async function NowItemDetails({
   if (!post) {
     notFound();
   }
-
-  const Content = post.content
-    ? (
-        await evaluate(post.content, {
-          ...runtime,
-          baseUrl: import.meta.url,
-        })
-      ).default
-    : null;
 
   return (
     <article>
@@ -52,9 +41,9 @@ export async function NowItemDetails({
         </div>
       </header>
 
-      {Content && (
+      {post.content && (
         <div className="border-t border-border pt-6">
-          <Content components={mdxComponents} />
+          <MdxContent source={post.content} />
         </div>
       )}
     </article>

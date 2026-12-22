@@ -1,7 +1,5 @@
-import { evaluate } from "@mdx-js/mdx";
 import { notFound } from "next/navigation";
-import * as runtime from "react/jsx-runtime";
-import { mdxComponents } from "@/src/components/mdx/mdx-components";
+import { MdxContent } from "@/src/components/mdx/MdxContent";
 import { ProjectLinks } from "@/src/components/ui/ProjectLinks";
 import { ProjectStatusBadge } from "@/src/components/ui/ProjectStatusBadge";
 import { getContent } from "@/src/lib/github";
@@ -19,15 +17,6 @@ export async function ProjectDetails({
   }
 
   const { metadata: project, content } = projectContent;
-
-  const Content = content
-    ? (
-        await evaluate(content, {
-          ...runtime,
-          baseUrl: import.meta.url,
-        })
-      ).default
-    : null;
 
   return (
     <>
@@ -56,9 +45,9 @@ export async function ProjectDetails({
         className="mt-5"
       />
 
-      {Content && (
+      {content && (
         <div className="mt-8 border-t border-border pt-6">
-          <Content components={mdxComponents} />
+          <MdxContent source={content} />
         </div>
       )}
     </>

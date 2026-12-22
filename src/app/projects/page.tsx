@@ -16,11 +16,11 @@ export default async function ProjectsPage() {
     <Container className="pt-2 pb-24">
       <BackLink href="/" label="Back" />
 
-      <h1 className="mt-6 text-2xl font-semibold tracking-tight text-headline sm:text-3xl">
+      <h1 className="mt-2 text-xl font-semibold text-headline sm:text-2xl">
         Projects
       </h1>
 
-      <div className="mt-8 space-y-6">
+      <div className="mt-8 space-y-5">
         {projectMetadata.length > 0 ? (
           projectMetadata.map((project) => (
             <ProjectCard
