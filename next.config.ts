@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
 
 
   allowedDevOrigins: [
-    "time-underlying-ton-applying.trycloudflare.com",
+    "https://personals-joyce-reward-grant.trycloudflare.com",
   ],
 };
 

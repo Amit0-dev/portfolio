@@ -2,30 +2,36 @@ import type { Metadata } from "next";
 import { Container } from "@/src/components/layout/Container";
 import { BackLink } from "@/src/components/ui/BackLink";
 import { ProjectCard } from "@/src/components/ui/ProjectCard";
-import { projectsSectionContent } from "@/src/data/portfolio";
+import { getMetadata } from "@/src/lib/github";
 
 export const metadata: Metadata = {
-  title: "Projects | Amit Pal",
-  description: "Projects built by Amit Pal.",
+  title: "Projects",
+  description: "Projects I've worked on.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projectMetadata = (await getMetadata("projects")) ?? [];
+
   return (
     <Container className="pt-2 pb-24">
       <BackLink href="/" label="Back" />
 
       <h1 className="mt-6 text-2xl font-semibold tracking-tight text-headline sm:text-3xl">
-        {projectsSectionContent.title}
+        Projects
       </h1>
 
       <div className="mt-8 space-y-6">
-        {projectsSectionContent.items.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            href={`/projects/${project.id}`}
-          />
-        ))}
+        {projectMetadata.length > 0 ? (
+          projectMetadata.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              href={`/projects/${project.slug}`}
+            />
+          ))
+        ) : (
+          <p className="text-sm text-muted">Nothing published yet.</p>
+        )}
       </div>
     </Container>
   );

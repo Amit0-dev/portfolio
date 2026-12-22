@@ -1,28 +1,33 @@
 import { ProjectCard } from "@/src/components/ui/ProjectCard";
 import { Section } from "@/src/components/ui/Section";
 import { ShowMoreLink } from "@/src/components/ui/ShowMoreLink";
-import type { ProjectsSectionContent } from "@/src/types/portfolio";
+import type { ProjectMetadata } from "@/src/types/portfolio";
 
 const MAX_VISIBLE_PROJECTS = 2;
 
 interface ProjectsSectionProps {
-  content: ProjectsSectionContent;
+  items: ProjectMetadata[] | null;
 }
 
 /**
  * Displays up to two projects on the home page with a link to all projects.
  */
-export function ProjectsSection({ content }: ProjectsSectionProps) {
-  const visibleProjects = content.items.slice(0, MAX_VISIBLE_PROJECTS);
-  const hasMore = content.items.length > MAX_VISIBLE_PROJECTS;
+export function ProjectsSection({ items }: ProjectsSectionProps) {
+  const safeItems = items ?? [];
+  const visibleProjects = safeItems.slice(0, MAX_VISIBLE_PROJECTS);
+  const hasMore = safeItems.length > MAX_VISIBLE_PROJECTS;
 
   return (
-    <Section id={content.id} title={content.title}>
-      <div className="space-y-6">
-        {visibleProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+    <Section id="projects" title="Projects">
+      {visibleProjects.length > 0 ? (
+        <div className="space-y-6">
+          {visibleProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      ) : (
+        <p className="text-sm text-muted">Nothing published yet.</p>
+      )}
 
       {hasMore && <ShowMoreLink href="/projects" />}
     </Section>

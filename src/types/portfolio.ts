@@ -21,40 +21,30 @@ export interface HeroContent {
   socials: SocialLink[];
 }
 
-export interface NowItem {
-  id: string;
+export type MetadataType = "now" | "projects";
+
+export type NowStatus = "current" | "done";
+
+export interface NowMetadata {
+  slug: string;
   title: string;
   description: string;
-  href?: string;
-  status?: string;
-  updatedAt?: string;
-  details?: string[];
+  date: string;
+  tags: string[];
+  status: NowStatus;
 }
 
 export type ProjectStatus = "Completed" | "Paused" | "Ongoing";
 
-export interface ProjectItem {
-  id: string;
+export interface ProjectMetadata {
   title: string;
+  slug: string;
   description: string;
-  tags?: string[];
-  href?: string;
-  githubUrl?: string;
-  liveUrl?: string;
-  isHosted?: boolean;
-  status?: ProjectStatus;
-}
-
-export interface NowSectionContent {
-  id: string;
-  title: string;
-  items: NowItem[];
-}
-
-export interface ProjectsSectionContent {
-  id: string;
-  title: string;
-  items: ProjectItem[];
+  tags: string[];
+  githubUrl: string;
+  liveUrl: string | null;
+  isHosted: boolean;
+  status: ProjectStatus;
 }
 
 export interface SiteConfig {

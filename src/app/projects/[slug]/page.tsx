@@ -1,32 +1,10 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { Container } from "@/src/components/layout/Container";
 import { BackLink } from "@/src/components/ui/BackLink";
-import { projectsSectionContent } from "@/src/data/portfolio";
-import { getProject, ProjectDetails } from "./project-details";
+import { ProjectDetails } from "./project-details";
 
 interface ProjectDetailPageProps {
-  params: Promise<{ id: string }>;
-}
-
-export function generateStaticParams() {
-  return projectsSectionContent.items.map((project) => ({ id: project.id }));
-}
-
-export async function generateMetadata({
-  params,
-}: ProjectDetailPageProps): Promise<Metadata> {
-  const { id } = await params;
-  const project = getProject(id);
-
-  if (!project) {
-    return { title: "Not Found | Amit Pal" };
-  }
-
-  return {
-    title: `${project.title} | Amit Pal`,
-    description: project.description,
-  };
+  params: Promise<{ slug: string }>;
 }
 
 function ProjectDetailsSkeleton() {
@@ -42,7 +20,7 @@ function ProjectDetailsSkeleton() {
 export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   return (
     <Container className="pt-2 pb-24">
-      <BackLink href="/projects" label="All projects" />
+      <BackLink href="/projects" label="Back to Projects" />
       <Suspense fallback={<ProjectDetailsSkeleton />}>
         <ProjectDetails params={params} />
       </Suspense>

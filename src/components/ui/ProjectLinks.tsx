@@ -4,8 +4,8 @@ import { SocialIcon } from "@/src/components/ui/SocialIcon";
 
 interface ProjectLinksProps {
   title: string;
-  githubUrl?: string;
-  liveUrl?: string;
+  githubUrl?: string | null;
+  liveUrl?: string | null;
   isHosted?: boolean;
   className?: string;
 }
