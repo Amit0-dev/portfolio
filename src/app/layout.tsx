@@ -17,9 +17,25 @@ const geistMono = Geist_Mono({
 
 const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`;
 
+const SITE_DESCRIPTION = "Personal portfolio of Amit Pal.";
+
 export const metadata: Metadata = {
-  title: "Amit Pal",
-  description: "Personal portfolio of Amit Pal.",
+  title: {
+    default: heroContent.name,
+    template: `%s | ${heroContent.name}`,
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: heroContent.name,
+    title: heroContent.name,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary",
+    title: heroContent.name,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

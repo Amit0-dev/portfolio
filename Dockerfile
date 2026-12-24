@@ -17,7 +17,8 @@ ENV GITHUB_CONTENT_REPO=$GITHUB_CONTENT_REPO
 ENV GITHUB_CONTENT_BRANCH=$GITHUB_CONTENT_BRANCH
 ENV GITHUB_API=$GITHUB_API
 
-RUN npm run build
+RUN --mount=type=secret,id=github_token \
+    sh -c 'if [ -s /run/secrets/github_token ]; then GITHUB_TOKEN="$(cat /run/secrets/github_token)" npm run build; else npm run build; fi'
 
 FROM node:24-slim AS production
 

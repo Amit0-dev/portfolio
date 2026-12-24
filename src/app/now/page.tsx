@@ -2,11 +2,26 @@ import type { Metadata } from "next";
 import { Container } from "@/src/components/layout/Container";
 import { BackLink } from "@/src/components/ui/BackLink";
 import { NowCard } from "@/src/components/ui/NowCard";
+import { heroContent } from "@/src/data/portfolio";
 import { getMetadata } from "@/src/lib/github";
 
+const PAGE_TITLE = "Now";
+const PAGE_DESCRIPTION = "Things I'm currently working on.";
+
 export const metadata: Metadata = {
-  title: "Now",
-  description: "Things I'm currently working on.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: heroContent.name,
+    title: `${PAGE_TITLE} | ${heroContent.name}`,
+    description: PAGE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary",
+    title: `${PAGE_TITLE} | ${heroContent.name}`,
+    description: PAGE_DESCRIPTION,
+  },
 };
 
 export default async function NowPage() {

@@ -1,10 +1,69 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { Container } from "@/src/components/layout/Container";
 import { BackLink } from "@/src/components/ui/BackLink";
+import { heroContent } from "@/src/data/portfolio";
+import { getContent, getMetadata } from "@/src/lib/github";
 import { NowItemDetails } from "./now-item-details";
 
 interface NowItemPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const items = await getMetadata("now");
+  return (items ?? []).map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: NowItemPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getContent({ slug, type: "now" });
+
+  if (!post) {
+    const title = "Not Found";
+    const description = "The requested item could not be found.";
+    const fullTitle = `${title} | ${heroContent.name}`;
+
+    return {
+      title,
+      description,
+      openGraph: {
+        type: "website",
+        siteName: heroContent.name,
+        title: fullTitle,
+        description,
+      },
+      twitter: {
+        card: "summary",
+        title: fullTitle,
+        description,
+      },
+    };
+  }
+
+  const { title, description, date, tags } = post.metadata;
+  const fullTitle = `${title} | ${heroContent.name}`;
+
+  return {
+    title,
+    description,
+    ...(tags.length > 0 ? { keywords: tags } : {}),
+    openGraph: {
+      type: "article",
+      siteName: heroContent.name,
+      title: fullTitle,
+      description,
+      publishedTime: date,
+      ...(tags.length > 0 ? { tags } : {}),
+    },
+    twitter: {
+      card: "summary",
+      title: fullTitle,
+      description,
+    },
+  };
 }
 
 function NowItemSkeleton() {

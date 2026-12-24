@@ -1,10 +1,71 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { Container } from "@/src/components/layout/Container";
 import { BackLink } from "@/src/components/ui/BackLink";
+import { heroContent } from "@/src/data/portfolio";
+import { getContent, getMetadata } from "@/src/lib/github";
 import { ProjectDetails } from "./project-details";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const projects = await getMetadata("projects");
+  return (projects ?? []).map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProjectDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getContent({ slug, type: "projects" });
+
+  if (!project) {
+    const title = "Not Found";
+    const description = "The requested project could not be found.";
+    const fullTitle = `${title} | ${heroContent.name}`;
+
+    return {
+      title,
+      description,
+      openGraph: {
+        type: "website",
+        siteName: heroContent.name,
+        title: fullTitle,
+        description,
+      },
+      twitter: {
+        card: "summary",
+        title: fullTitle,
+        description,
+      },
+    };
+  }
+
+  const { title, description, tags, coverImage } = project.metadata;
+  const fullTitle = `${title} | ${heroContent.name}`;
+  const image = coverImage?.trim() || undefined;
+
+  return {
+    title,
+    description,
+    ...(tags.length > 0 ? { keywords: tags } : {}),
+    openGraph: {
+      type: "article",
+      siteName: heroContent.name,
+      title: fullTitle,
+      description,
+      ...(tags.length > 0 ? { tags } : {}),
+      ...(image ? { images: [image] } : {}),
+    },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title: fullTitle,
+      description,
+      ...(image ? { images: [image] } : {}),
+    },
+  };
 }
 
 function ProjectDetailsSkeleton() {
