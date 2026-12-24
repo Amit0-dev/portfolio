@@ -17,6 +17,7 @@ export async function ProjectDetails({
   }
 
   const { metadata: project, content } = projectContent;
+  const coverImage = project.coverImage?.trim();
 
   return (
     <>
@@ -44,6 +45,17 @@ export async function ProjectDetails({
         isHosted={project.isHosted}
         className="mt-5"
       />
+
+      {coverImage && (
+        <div className="mt-6 overflow-hidden rounded-lg border border-border bg-surface">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={coverImage}
+            alt={`${project.title} cover image`}
+            className="aspect-video w-full object-cover"
+          />
+        </div>
+      )}
 
       {content && (
         <div className="mt-8 border-t border-border pt-6">
