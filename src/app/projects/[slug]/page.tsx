@@ -11,8 +11,12 @@ interface ProjectDetailPageProps {
 }
 
 export async function generateStaticParams() {
-  const projects = await getMetadata("projects");
-  return (projects ?? []).map((project) => ({ slug: project.slug }));
+  const projects = (await getMetadata("projects")) ?? [];
+  if (projects.length === 0) {
+    // Cache Components requires at least one param; underscores skip GitHub fetch.
+    return [{ slug: "__placeholder__" }];
+  }
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({

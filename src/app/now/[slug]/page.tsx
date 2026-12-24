@@ -11,8 +11,12 @@ interface NowItemPageProps {
 }
 
 export async function generateStaticParams() {
-  const items = await getMetadata("now");
-  return (items ?? []).map((item) => ({ slug: item.slug }));
+  const items = (await getMetadata("now")) ?? [];
+  if (items.length === 0) {
+    // Cache Components requires at least one param; underscores skip GitHub fetch.
+    return [{ slug: "__placeholder__" }];
+  }
+  return items.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
